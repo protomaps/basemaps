@@ -1,3 +1,7 @@
+Tiles 4.15.3
+------
+- Add `intermittent` (boolean) to OSM water polygons from zoom 14 [#647]
+
 Tiles 4.15.2
 ------
 - Fix parsing of commas in non-English locales [#628]

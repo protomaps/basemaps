@@ -359,6 +359,7 @@ public class Water implements ForwardingProfile.LayerPostProcessor {
         .setAttrWithMinzoom("bridge", sf.getString("bridge"), extraAttrMinzoom)
         .setAttrWithMinzoom("tunnel", sf.getString("tunnel"), extraAttrMinzoom)
         .setAttrWithMinzoom("layer", Parse.parseIntOrNull(sf.getString("layer")), extraAttrMinzoom)
+        .setAttrWithMinzoom("intermittent", sf.hasTag("intermittent", "yes") ? true : null, extraAttrMinzoom)
         .setPixelTolerance(Earth.PIXEL_TOLERANCE)
         .setMinZoom(6)
         .setMinPixelSize(1.0)

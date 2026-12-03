@@ -49,6 +49,36 @@ class WaterTest extends LayerTest {
   }
 
   @Test
+  void intermittentPolygon() {
+    var feature = SimpleFeature.create(
+      newPolygon(0, 0, 0, 1, 1, 1, 0, 0),
+      new HashMap<>(Map.of("natural", "water", "water", "canal", "intermittent", "yes")),
+      "osm",
+      null,
+      0
+    );
+    assertFeatures(14,
+      List.of(Map.of("kind", "water", "intermittent", true)),
+      process(feature));
+    assertFeatures(13,
+      List.of(Map.of("kind", "water", "intermittent", "<null>")),
+      process(feature));
+  }
+
+  @Test
+  void permanentPolygonHasNoIntermittent() {
+    assertFeatures(14,
+      List.of(Map.of("kind", "water", "intermittent", "<null>")),
+      process(SimpleFeature.create(
+        newPolygon(0, 0, 0, 1, 1, 1, 0, 0),
+        new HashMap<>(Map.of("natural", "water", "water", "canal", "intermittent", "no")),
+        "osm",
+        null,
+        0
+      )));
+  }
+
+  @Test
   void kindRiver() {
     assertFeatures(9,
       List.of(Map.of("kind", "river")),
