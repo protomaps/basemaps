@@ -135,7 +135,7 @@ public class Places implements ForwardingProfile.LayerPostProcessor {
     rule(with("pm:kind", "locality"), with("pm:kindDetail", "town"), with("pm:populationFallback"),
       use("pm:minzoom", 9)),
     rule(with("pm:kind", "locality"), with("pm:kindDetail", "village"), use("pm:kindRank", 3), use("pm:minzoom", 10)),
-    rule(with("pm:kind", "locality"), with("pm:kindDetail", "village"), atLeast("pm:population", 2000),
+    rule(with("pm:kind", "locality"), with("pm:kindDetail", "village"), with("pm:populationFallback"),
       use("pm:minzoom", 11)),
     rule(with("pm:kind", "locality"), with("pm:kindDetail", "hamlet"), use("pm:kindRank", 5), use("pm:minzoom", 11)),
     rule(with("pm:kind", "locality"), with("pm:kindDetail", "hamlet"), atLeast("pm:population", 200),

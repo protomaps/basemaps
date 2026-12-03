@@ -268,6 +268,44 @@ class PlacesTest extends LayerTest {
   }
 
   @Test
+  void testLargeVillageNotLaterThanSmallVillage() {
+    // https://github.com/protomaps/basemaps/issues/648
+    // A village with a real population of 2000 or more should not get a later minzoom than a smaller one
+    assertFeatures(10,
+      List.of(Map.of("_minzoom", 10, "kind", "locality", "kind_detail", "village", "population", 6085)),
+      process(SimpleFeature.create(
+        newPoint(5.9, 52.445),
+        new HashMap<>(Map.of("place", "village", "name", "Oldebroek", "population", "6085")),
+        "osm",
+        null,
+        0
+      )));
+    assertFeatures(10,
+      List.of(Map.of("_minzoom", 10, "kind", "locality", "kind_detail", "village", "population", 1255)),
+      process(SimpleFeature.create(
+        newPoint(5.9, 52.445),
+        new HashMap<>(Map.of("place", "village", "name", "'t Loo", "population", "1255")),
+        "osm",
+        null,
+        0
+      )));
+  }
+
+  @Test
+  void testVillageWithoutPopulationHasLaterMinZoom() {
+    // Villages without a population tag get populationFallback=2000 and a later minzoom, like cities and towns
+    assertFeatures(11,
+      List.of(Map.of("_minzoom", 11, "kind", "locality", "kind_detail", "village", "population", 2000)),
+      process(SimpleFeature.create(
+        newPoint(5.9, 52.445),
+        new HashMap<>(Map.of("place", "village", "name", "Some Village")),
+        "osm",
+        null,
+        0
+      )));
+  }
+
+  @Test
   void testOuidahWithWikidataVisibleAtZoom6() {
     // Ouidah - OSM node/313015821, wikidata Q850031
     // Has wikidata entry in places.csv: Q850031,6,-1,8

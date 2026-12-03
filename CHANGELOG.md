@@ -1,3 +1,7 @@
+Tiles 4.15.3
+------
+- Villages without a `population` tag now get the later minzoom, and villages with a large population are no longer pushed later [#648]
+
 Tiles 4.15.2
 ------
 - Fix parsing of commas in non-English locales [#628]
