@@ -3,7 +3,8 @@
     "version": "1.0.0",
     "main": "index.js",
     "scripts": {
-        "build": "tsc",
+        "build:styles": "npm --prefix ../styles ci && npm --prefix ../styles run build",
+        "build": "npm run build:styles && tsc",
         "test": "node dist/run_render_tests.js"
     },
     "keywords": [],

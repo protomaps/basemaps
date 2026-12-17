@@ -38,10 +38,7 @@ jobs:
     - name: Generate PMTiles
       working-directory: render-tests
       run: ./generate_pmtiles.sh
-    - name: Build styles
-      run: npm ci && npm run build
-      working-directory: styles
-    - name: Build render tests
+    - name: Build styles and render tests
       run: npm ci && npm run build
       working-directory: render-tests
     - name: Run render tests

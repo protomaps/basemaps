@@ -4,21 +4,13 @@
 
 Use the node version in the nvmrc file with `nvm use`.
 
-First build the styles package locally:
-
-```
-cd ../styles
-npm ci
-npm run build
-```
-
-Then install the dependencies in the render-test folder with:
+Install the dependencies in the render-tests folder with:
 
 ```
 npm ci
 ```
 
-Then build the render test runner:
+Then build the local styles package and the render test runner:
 
 ```
 npm run build
